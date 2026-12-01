@@ -11,7 +11,7 @@ Repose sur **4 piliers** :
 - Alignement stratégique : Informatique devient un partenaire de business plutôt qu'un centre de coûts.
 - Qualité de Service : Amélioration de la disponibilité des services et réduction des temps d'interruption.
 - Efficacité : Standardisation des tâches, réduction des erreurs et meilleures visibilité sur les performances (via KPI = Key Performance Indicator).
-- Satisfaction client : Meilleure compréhension des attentes et transparence accrue grâce aux catalogues de services et SLA (**Service Level Agreement**
+- Satisfaction client : Meilleure compréhension des attentes et transparence accrue grâce aux catalogues de services et SLA (**Service Level Agreement**)
 
 ## 5 étapes du cycle de vie d'un Service
 
