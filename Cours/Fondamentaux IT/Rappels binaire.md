@@ -116,7 +116,7 @@ En plus des signes 1 et 0, des mots-clefs vont permettre de manipuler l'informat
 - OR (ou)
 - NOR (Non ou)
 - NAND (Non Et)
-- XORD (Ou exclusif)
+- XOR (Ou exclusif)
 - XNOR (Non ou exclusif)  
 
 Apparaissent alors les tables de l'algèbre de Boole.  
