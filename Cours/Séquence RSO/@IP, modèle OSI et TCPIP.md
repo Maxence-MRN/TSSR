@@ -605,12 +605,12 @@ Moyens mnémotechniques (de la couche 7 à 1) : *« **A**ll **P**eople **S**eem 
 
 | Couche | Fonctions détaillées | Adresse / identifiant | Équipements | Exemples de protocoles / normes |
 |---|---|---|---|---|
-| 7 Application | services réseau pour les applications | URL, nom DNS | passerelles applicatives, proxy, pare-feu applicatif | HTTP, DNS, SMTP, FTP, SSH |
-| 6 Présentation | encodage (ASCII, UTF-8), chiffrement, compression | - | - | TLS (en partie), JPEG, MPEG |
+| 7 Application | services réseau pour les applications | URL, nom DNS | passerelles applicatives, proxy, pare-feu applicatif | HTTP, DNS, SMTP, SSH |
+| 6 Présentation | encodage (UTF-8), chiffrement, compression | - | - | TLS (en partie), JPEG, MPEG |
 | 5 Session | synchronisation, reprise de dialogue | - | - | NetBIOS, RPC, sessions TLS |
 | 4 Transport | segmentation, contrôle de flux et d'erreurs, multiplexage | **numéro de port** | pare-feu (filtrage par port) | TCP, UDP |
 | 3 Réseau | adressage, routage, fragmentation | **adresse IP** | **routeur**, switch de niveau 3 | IP, ICMP, OSPF |
-| 2 Liaison | trames, adressage local, contrôle d'accès au média | **adresse MAC** | **switch**, pont, carte réseau | Ethernet, Wi-Fi, ARP, PPP |
+| 2 Liaison | trames, adressage local, contrôle d'accès au support | **adresse MAC** | **switch**, pont, carte réseau | Ethernet, Wi-Fi, ARP, PPP |
 | 1 Physique | signaux électriques, optiques, radio ; connecteurs | - | câbles, hub, répéteur, fibre | RJ45, fibre, 802.11 (radio) |
 
 ### Les deux grandes familles de couches
@@ -645,7 +645,7 @@ TCP/IP est le modèle **réellement implémenté** sur Internet. Il est plus sim
  |                       |       |        (TCP, UDP)           |
  +-----------------------+       +-----------------------------+
  | 3  Réseau             |  ===> |        INTERNET            |
- |                       |       |   (IP, ICMP, ARP*, IGMP)    |
+ |                       |       |   (IP, ICMP, ARP*)    |
  +-----------------------+       +-----------------------------+
  | 2  Liaison de données |       |                             |
  +-----------------------+  ===> |        ACCES RESEAU         |
@@ -752,7 +752,7 @@ Vue en « poupées russes » :
 ```
  +----------+--------+--------+----------+------------------+-------+
  | Préambule| MAC    | MAC    | EtherType|     Données      |  FCS  |
- | + SFD    | dest.  | source |          |   (46-1500 octets)|       |
+ | + SFD    | dest.  | source |          |  (46-1500 octets)|       |
  | 8 octets | 6 oct. | 6 oct. | 2 oct.   |                  | 4 oct.|
  +----------+--------+--------+----------+------------------+-------+
                      <-------- En-tête : 14 octets -------->
@@ -944,9 +944,9 @@ TCP garantit : **établissement de connexion**, **ordre** des données, **détec
  +---------------------------------------------------------------+
  |                  Numéro d'accusé de réception (ACK)           |
  +-------+-----+-+-+-+-+-+-+-+---+-------------------------------+
- | Offset|Réser|C|E|U|A|P|R|S|F |          Fenêtre              |
- |       | vé  |W|C|R|C|S|S|Y|I |                               |
- |       |     |R|E|G|K|H|T|N|N |                               |
+ | Offset|Réser |C|E|U|A|P|R|S|F |          Fenêtre              |
+ |       | vé   |W|C|R|C|S|S|Y|I |                               |
+ |       |      |R|E|G|K|H|T|N|N |                               |
  +-------+-----+-+-+-+-+-+-+-+---+-------------------------------+
  |      Somme de contrôle        |       Pointeur d'urgence      |
  +-------------------------------+-------------------------------+
@@ -980,18 +980,18 @@ TCP garantit : **établissement de connexion**, **ordre** des données, **détec
         |                                            |
         |-------- ACK, seq=x+1, ack=y+1 ------------>|   3) "Reçu, c'est parti"
         |                                            |
-        |============ Echange de données =============|
+        |============ Echange de données ============|
 ```
 
 ### La fermeture de connexion
 
 ```
       CLIENT                                      SERVEUR
-        |-------- FIN, seq=u ----------------------->|   "J'ai fini d'envoyer"
+        |-------- FIN, seq=u --------------------- -->|   "J'ai fini d'envoyer"
         |<------- ACK, ack=u+1 -----------------------|
         |<------- FIN, seq=v -------------------------|   "Moi aussi j'ai fini"
-        |-------- ACK, ack=v+1 ----------------------->|
-        |                                            |
+        |-------- ACK, ack=v+1 ---------------------->|
+        |                                             |
               (Connexion fermée)
 
   Une fermeture brutale utilise RST à la place.
