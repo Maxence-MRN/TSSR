@@ -136,7 +136,7 @@ On écrit donc indifféremment `192.168.10.37 255.255.255.0` ou `192.168.10.37/2
 **Formule** : avec `h` bits d'hôte, il y a `2^h` adresses dont `2^h - 2` utilisables
 (on retire l'adresse de réseau et l'adresse de broadcast).
 
-### Le masque générique (wildcard)
+### Annexe : Le masque générique (wildcard)
 
 Le **wildcard** est le **complément** (NON bit à bit) du masque. Il est utilisé dans les ACL Cisco et dans OSPF.
 
@@ -425,7 +425,9 @@ On n'est pas obligé de créer des sous-réseaux de même taille. Exemple : adap
 | Serveurs | 20 hôtes | /27 (30) | 192.168.1.192/27 | .193 - .222 | .223 |
 | Liaison routeurs | 2 hôtes | /30 (2) | 192.168.1.224/30 | .225 - .226 | .227 |
 
-**Règle d'or du VLSM** : on traite d'abord les **plus gros besoins**, on place chaque bloc à la suite du précédent, et chaque réseau doit commencer à un multiple de sa propre taille.
+**Règle d'or du VLSM** : on traite d'abord les **plus gros besoins**, on place chaque bloc à la suite du précédent, et chaque réseau doit commencer à un multiple de sa propre taille.  
+**De fait, lors d'un découpage, on calcule la division du net en subnet selon la taille effective dudit subnet, ET PAS SELON LE NOMBRE DE MACHINES PREVUES à affecter.**
+*Voir Exo décompo pour exemple*
 
 ```
  0         128        192   224 228                          256
